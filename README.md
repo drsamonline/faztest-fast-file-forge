@@ -63,3 +63,11 @@ bun run build
 CI runs the same three commands: `bun run test`, `scripts/check-claims.py`, and a CLI
 round-trip gate, plus `bun run build`. The repository ships `bun.lock` and no `package-lock.json`, so `bun install
 --frozen-lockfile` is the reproducible install.
+
+---
+
+## Support
+
+**Sponsor:** [GitHub Sponsors](https://github.com/sponsors/drsamonline) · [Ko-fi](https://ko-fi.com/matneo) · [PayPal](https://paypal.me/drsohilmomin?locale.x=en_GB&country.x=IN) · [books](https://www.amazon.com/stores/author/B08ZT331LY/allbooks) · UPI `drsohilboi@ybl` — free, offline, no account
+
+Nothing is gated behind it: no accounts, no tracking.
