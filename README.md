@@ -1,5 +1,11 @@
 # Faztest Fast File Forge
 
+<!-- visual:start -->
+<p align="center">
+  <img src="assets/readme/card.svg" alt="faztest-fast-file-forge — A Brotli front end for files you would rather not upload — compress and decompress in the browser." width="100%">
+</p>
+<!-- visual:end -->
+
 A Brotli front end for files you would rather not upload: compress and decompress in the
 browser (WebAssembly workers, nothing leaves the machine) or from a portable CLI,
 `public/faztest.mjs`.
