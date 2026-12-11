@@ -12,8 +12,10 @@ browser (WebAssembly workers, nothing leaves the machine) or from a portable CLI
 
 ## Measured
 
-Silesia corpus, twelve files, 211,938,580 bytes, one run per cell, every archive decoded back
-and compared byte for byte. Full tables, method and caveats: **[docs/FINDINGS.md](docs/FINDINGS.md)**
+Silesia corpus, twelve files, 211,938,580 bytes, one run per cell for **size**, every archive
+decoded back and compared byte for byte. Timing is measured separately with hyperfine — runs,
+warmup and a standard deviation — because one run cannot tell a real 3% difference from noise
+(`scripts/bench-timing.py`, and the method section of FINDINGS.md). Full tables, method and caveats: **[docs/FINDINGS.md](docs/FINDINGS.md)**
 — it is the authority for every number here, and `scripts/check-claims.py` fails the build if
 this table and that document disagree.
 

@@ -207,3 +207,39 @@ python3 scripts/bench.py            # writes bench.csv, resumes where it stopped
 - **The bench mode compares against `ziptastic 1.4.1`** (pinned URL and SHA-256 in
   `public/faztest.mjs`) while the fleet ships 1.4.5. Not a ratio issue — ziptastic's `-9` is
   unchanged between them on this corpus — but the pin should be bumped and re-verified.
+
+---
+
+## Timing method — and why a single run is not a measurement
+
+The size column in every table here comes from `scripts/bench.py`: each archive is decoded and
+compared byte for byte before its size is recorded, so a corrupt or truncated stream cannot
+become a row. That part is sound.
+
+The **time** column was one wall-clock run per cell. That is enough to support the claim it is
+used for — "faztest -q5 is about three times faster than xz" — and not enough to support
+anything finer. One run on a shared core cannot tell a real 3% difference from one noisy second.
+
+`scripts/bench-timing.py` measures time only, through hyperfine: warmup, N runs, mean, standard
+deviation, and a `sd/mean` column so a row that is not worth quoting says so about itself. It
+never reports a size it did not produce, and it never estimates a codec whose binary is missing —
+a missing `crabz` or `xz` is a SKIPPED row, not a silent omission.
+
+Measured 2026-12-11 on an 8,000,000-byte mixed-source corpus, 3 runs + 1 warmup:
+
+| codec | mean s | ±1 sd | MB/s | sd/mean | archive % of raw |
+|---|---:|---:|---:|---:|---:|
+| faztest -q5 | 0.27 | ±0.03 | 29.39 | 10.2% | 19.49% |
+| gzip -9 | 0.66 | ±0.02 | 12.19 | 2.6% | 22.07% |
+| faztest -q9 | 0.83 | ±0.06 | 9.68 | 7.7% | 18.30% |
+| zstd -19 | 3.43 | ±0.02 | 2.33 | 0.6% | 16.92% |
+| crabz -p 0 | SKIPPED | — | — | — | crabz not on PATH |
+
+The 10.2% spread on `faztest -q5` is the whole argument for this script: at that variance a
+single run is a coin flip between 27 and 33 MB/s, and any claim resting on a 5% difference
+between two single runs is unsupported.
+
+**Not measured here, and named so it is not forgotten:** `crabz` is the multi-threaded Brotli
+reference this table should carry, and it needs a Rust toolchain to build. The row exists as
+SKIPPED until a machine with `cargo` runs it. Multi-threaded numbers for a single-core baseline
+are a different measurement, not a better one.
