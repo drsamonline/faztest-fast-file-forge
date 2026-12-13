@@ -2,7 +2,7 @@
 
 <!-- visual:start -->
 <p align="center">
-  <img src="assets/readme/card.svg" alt="faztest-fast-file-forge — A Brotli front end for files you would rather not upload — compress and decompress in the browser." width="100%">
+  <img src="assets/readme/card.svg" alt="faztest-fast-file-forge: A Brotli front end for files you would rather not upload - compress and decompress in the browser." width="100%">
 </p>
 <!-- visual:end -->
 
